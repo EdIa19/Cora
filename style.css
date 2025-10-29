@@ -1,0 +1,194 @@
+/* === ESTILOS GENERALES (Con cambios) === */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    /* ¡CAMBIO! Ya no hay height 100% fijo */
+    background-color: #000000; 
+    color: #eaeaea;
+    font-family: 'Helvetica Neue', sans-serif;
+    /* ¡CAMBIO! Permitimos el scroll vertical */
+    overflow-y: auto;
+    overflow-x: hidden; 
+}
+
+/* === ESTILOS INTRO (Con cambios) === */
+#three-canvas {
+    position: fixed; /* Se queda fijo en el fondo */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1; 
+}
+
+.intro-content {
+    position: relative;
+    z-index: 2; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* ¡CAMBIO! La intro debe ocupar el 100% de la ventana */
+    height: 100vh; 
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.2rem;
+    font-weight: 300;
+    color: #c0c0c0; 
+    max-width: 600px;
+}
+
+.typed-cursor {
+    color: #FF1493; /* Rosa */
+    opacity: 1;
+    animation: typedjsBlink 0.7s infinite;
+}
+
+@keyframes typedjsBlink {
+    50% { opacity: 0.0; }
+}
+
+/* === ¡NUEVO! SECCIÓN DE GALERÍA === */
+.gallery-section {
+    position: relative; /* Para que aparezca sobre el canvas fijo */
+    z-index: 2; /* Sobre el canvas, igual que el texto */
+    padding: 100px 50px;
+    /* Un fondo negro semi-transparente para que el canvas
+       del corazón se vea "detrás" pero atenuado */
+    background-color: rgba(0, 0, 0, 0.85); 
+    min-height: 100vh; /* Que ocupe al menos toda la pantalla */
+}
+
+.gallery-section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #FF1493; /* Rosa */
+    margin-bottom: 60px;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* === ¡NUEVO! ESTILOS DE TARJETAS (Efecto "elegante") === */
+.card {
+    background: #0a0a0a;
+    border: 1px solid #222;
+    border-radius: 8px;
+    overflow: hidden;
+    /* Sombra sutil para despegarla */
+    box-shadow: 0 4px 15px rgba(255, 20, 147, 0.05); 
+    
+    /* ¡LA TRANSICIÓN SUAVE! */
+    transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+}
+
+.card:hover {
+    /* Animación al pasar el mouse (hover) */
+    transform: translateY(-10px) scale(1.02);
+    /* Sombra rosa más intensa */
+    box-shadow: 0 10px 30px rgba(255, 20, 147, 0.2); 
+    border-color: #FF1493;
+}
+
+.card-content {
+    padding: 30px;
+}
+
+.card-content h3 {
+    font-size: 1.5rem;
+    color: #FF1493;
+    margin-top: 0;
+}
+
+.card-content p {
+    font-size: 1rem;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.card-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 20px;
+    background-color: #FF1493;
+    color: #000;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.card-button:hover {
+    background-color: #fff;
+    color: #FF1493;
+}
+/* === ¡NUEVO! ESTILO DEL BOTÓN CTA (CALL TO ACTION) === */
+
+.cta-button {
+    position: absolute;
+    bottom: 50px; /* Lo subimos un poco */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    
+    padding: 12px 25px;
+    border: 2px solid #FF1493; /* Borde rosa */
+    border-radius: 30px; /* Bordes redondeados */
+    
+    color: #ffffff; /* Texto rosa */
+    background-color: transparent;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    
+    /* Animación suave al pasar el mouse */
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #FF1493; /* Fondo rosa */
+    color: #ffffff; /* Texto negro */
+    /* Pequeño brillo rosa al pasar el mouse */
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.5); 
+}
+
+/* ... (en tu bloque .cta-button) ... */
+.cta-button {
+    position: absolute;
+    bottom: 50px; 
+    left: 50%;
+    
+    /* ¡CAMBIO! Combinamos el centrado con la posición inicial de la animación */
+    transform: translate(-50%, 20px); /* 20px hacia abajo */
+    
+    /* ¡NUEVO! Oculto por defecto */
+    opacity: 0;
+    visibility: hidden;
+
+    /* (El resto de estilos: padding, border, color, etc. siguen igual) */
+    padding: 12px 25px;
+    border: 2px solid #FF1493;
+    border-radius: 30px;
+    color: #ffffff;
+    background-color: transparent;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: #FF1493;
+    color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 20, 147, 0.5); 
+}
